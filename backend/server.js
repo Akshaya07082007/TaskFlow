@@ -10,7 +10,9 @@ const PORT = process.env.PORT || 5000;
 
 // Allow requests from the configured frontend URL (or any origin if not restricted)
 const allowedOrigins = process.env.FRONTEND_URL
-  ? process.env.FRONTEND_URL.split(',').map((origin) => origin.trim())
+  ? process.env.FRONTEND_URL.split(',').map((origin) =>
+      origin.trim().replace(/\/$/, '')
+    )
   : ['http://localhost:5173'];
 
 app.use(

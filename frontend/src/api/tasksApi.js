@@ -15,7 +15,8 @@ async function handleResponse(response) {
 
   if (!response.ok) {
     const message =
-      (data && data.error) || `Request failed with status ${response.status}`;
+      (data && (data.error || data.msg || data.message)) ||
+      `Request failed with status ${response.status}`;
     throw new Error(message);
   }
 

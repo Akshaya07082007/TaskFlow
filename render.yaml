@@ -22,7 +22,7 @@ services:
           name: taskflow-db
           property: connectionString
       - key: FRONTEND_URL
-        value: https://taskflow-frontend.onrender.com
+        value: https://taskflow-frontend-34ip.onrender.com
 
   # React + Vite Frontend Static Site
   - type: web
@@ -33,7 +33,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://taskflow-backend.onrender.com
+        value: https://taskflow-backend-8wue.onrender.com
     routes:
       - type: rewrite
         source: /*
