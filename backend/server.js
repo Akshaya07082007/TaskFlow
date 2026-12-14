@@ -29,6 +29,14 @@ app.use(
 
 app.use(express.json());
 
+// Root health-check route
+app.get('/', (req, res) => {
+  res.json({
+    message: 'TaskFlow Backend is running successfully!',
+    status: 'OK',
+  });
+});
+
 // Health check endpoint (useful for Render health checks)
 app.get('/api/health', async (req, res) => {
   try {
